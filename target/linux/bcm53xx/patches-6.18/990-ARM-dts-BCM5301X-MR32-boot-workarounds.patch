@@ -1,0 +1,20 @@
+From: Ville Takio <ville+git@takio.fi>
+Subject: [PATCH] ARM: dts: BCM5301X: MR32: boot workarounds (test build)
+
+The boot arguments of openwrt/openwrt#25164 (mem=0x7ff0000 maxcpus=1),
+in the MR32's own chosen node instead of a forced command line for the
+whole target. Test build only.
+
+Signed-off-by: Ville Takio <ville+git@takio.fi>
+---
+--- a/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts
++++ b/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts
+@@ -17,7 +17,7 @@
+ 	model = "Meraki MR32";
+
+ 	chosen {
+-		bootargs = " console=ttyS0,115200n8 earlycon";
++		bootargs = " console=ttyS0,115200n8 earlycon mem=0x7ff0000 maxcpus=1";
+ 	};
+
+ 	memory@0 {
